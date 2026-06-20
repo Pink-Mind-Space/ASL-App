@@ -1,16 +1,86 @@
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, Pressable, ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { router } from "expo-router";
+import { units, lessons, reviewRecords, lessonItems } from "../../data/mockData";
 
 export default function HomeScreen() {
+  const knownCount = reviewRecords.filter((r) => r.status === "known").length;
+  const totalCount = lessonItems.length;
+  const progress = totalCount === 0 ? 0 : knownCount / totalCount;
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Units & Lessons</Text>
-      <Text style={styles.subtitle}>Lesson list + progress bar coming next.</Text>
-    </View>
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.header}>ASL App</Text>
+
+        <View style={styles.progressSection}>
+          <View style={styles.progressTrack}>
+            <View style={[styles.progressFill, { width: `${Math.round(progress * 100)}%` }]} />
+          </View>
+          <Text style={styles.progressLabel}>
+            {knownCount} / {totalCount} known
+          </Text>
+        </View>
+
+        {units
+          .slice()
+          .sort((a, b) => a.order - b.order)
+          .map((unit) => (
+            <View key={unit.id} style={styles.unitBlock}>
+              <Text style={styles.unitTitle}>{unit.title}</Text>
+              <Text style={styles.unitDescription}>{unit.description}</Text>
+
+              {unit.lessonIds
+                .map((id) => lessons.find((l) => l.id === id))
+                .filter((l): l is NonNullable<typeof l> => !!l)
+                .sort((a, b) => a.order - b.order)
+                .map((lesson) => (
+                  <Pressable
+                    key={lesson.id}
+                    style={styles.lessonRow}
+                    onPress={() => router.push(`/lesson/${lesson.id}`)}
+                  >
+                    <Text style={styles.lessonTitle}>{lesson.title}</Text>
+                    <Text style={styles.lessonChevron}>{">"}</Text>
+                  </Pressable>
+                ))}
+            </View>
+          ))}
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", alignItems: "center", padding: 24 },
-  title: { fontSize: 22, fontWeight: "600", marginBottom: 8 },
-  subtitle: { fontSize: 14, color: "#666", textAlign: "center" },
+  safeArea: { flex: 1, backgroundColor: "#fff" },
+  container: { padding: 20, paddingBottom: 40 },
+  header: { fontSize: 28, fontWeight: "700", marginBottom: 20 },
+  progressSection: { marginBottom: 28 },
+  progressTrack: {
+    height: 10,
+    borderRadius: 6,
+    backgroundColor: "#E6F4EC",
+    overflow: "hidden",
+  },
+  progressFill: {
+    height: "100%",
+    backgroundColor: "#2D6A4F",
+    borderRadius: 6,
+  },
+  progressLabel: { marginTop: 6, fontSize: 13, color: "#666" },
+  unitBlock: { marginBottom: 24 },
+  unitTitle: { fontSize: 20, fontWeight: "600", marginBottom: 2 },
+  unitDescription: { fontSize: 13, color: "#666", marginBottom: 10 },
+  lessonRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    backgroundColor: "#F7F8F7",
+    borderRadius: 12,
+    marginBottom: 8,
+  },
+  lessonTitle: { fontSize: 15, fontWeight: "500" },
+  lessonChevron: { fontSize: 16, color: "#999" },
 });
