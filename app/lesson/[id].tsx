@@ -1,0 +1,19 @@
+import { View, Text, StyleSheet } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+
+export default function LessonScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Lesson {id}</Text>
+      <Text style={styles.subtitle}>Teach → in-lesson check → end-of-lesson review goes here.</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: "center", alignItems: "center", padding: 24 },
+  title: { fontSize: 22, fontWeight: "600", marginBottom: 8 },
+  subtitle: { fontSize: 14, color: "#666", textAlign: "center" },
+});
