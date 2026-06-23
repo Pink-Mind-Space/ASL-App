@@ -24,6 +24,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "web"],
       "port": 8081
+    },
+    {
+      "name": "design-system-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "serve", "design-system/previews", "-l", "4321"],
+      "port": 4321
     }
   ]
 }

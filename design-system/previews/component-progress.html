@@ -1,0 +1,33 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px; background: #DCCFBD; color: #1A1A1A; }
+  h1 { font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 700; margin: 0 0 24px; }
+  .row { display: flex; gap: 40px; align-items: flex-start; }
+  .big-num { font-family: 'Fredoka', sans-serif; font-size: 56px; font-weight: 700; color: #8C8C49; line-height: 1; }
+  .congrats { font-family: 'Fredoka', sans-serif; font-size: 18px; font-weight: 600; color: #8C8C49; margin-top: 4px; }
+  .compact { width: 220px; }
+  .track { height: 8px; border-radius: 8px; background: #E4D9C8; overflow: hidden; }
+  .fill { height: 100%; background: #E8632E; border-radius: 8px; }
+  .label { font-size: 13px; color: #8A8276; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <h1>Progress</h1>
+  <div class="row">
+    <div>
+      <div class="big-num">75%</div>
+      <div class="congrats">Congratulations!</div>
+    </div>
+    <div class="compact">
+      <div class="track"><div class="fill" style="width:65%;"></div></div>
+      <div class="label">13 / 20 known</div>
+    </div>
+  </div>
+</body>
+</html>

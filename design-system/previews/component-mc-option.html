@@ -1,0 +1,32 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Inter:wght@600&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px; background: #DCCFBD; color: #1A1A1A; }
+  h1 { font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 700; margin: 0 0 24px; }
+  .col { max-width: 360px; }
+  .option { border-radius: 24px; padding: 16px 20px; margin-bottom: 10px; border: 2px solid transparent; font-size: 16px; font-weight: 600; }
+  .default { background: #F0E6D8; }
+  .correct { background: #8C8C49; color: #FFFFFF; border-color: #1A1A1A; }
+  .incorrect { background: #E8632E; color: #FFFFFF; border-color: #1A1A1A; }
+  .caption { font-size: 12px; color: #8A8276; margin: -2px 0 14px; }
+</style>
+</head>
+<body>
+  <h1>Multiple-Choice Option States</h1>
+  <div class="col">
+    <div class="option default">B</div>
+    <div class="caption">Default &mdash; surface.card bg, transparent border</div>
+
+    <div class="option correct">La Fille</div>
+    <div class="caption">Correct-selected &mdash; category.olive bg, dark border</div>
+
+    <div class="option incorrect">La Fleur</div>
+    <div class="caption">Incorrect-selected &mdash; category.orange bg, dark border</div>
+  </div>
+</body>
+</html>
