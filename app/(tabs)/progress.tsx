@@ -1,17 +1,21 @@
 import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { lessonItems, reviewRecords } from "../../data/mockData";
+import { lessonItems } from "../../data/mockData";
+import { getReviewRecordsByLanguage } from "../../data/queries";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function ProgressScreen() {
-  const known = reviewRecords.filter((r) => r.status === "known");
-  const learning = reviewRecords.filter((r) => r.status === "learning");
+  const { activeLanguage } = useLanguage();
+  const scopedReviewRecords = getReviewRecordsByLanguage(activeLanguage);
+  const known = scopedReviewRecords.filter((r) => r.status === "known");
+  const learning = scopedReviewRecords.filter((r) => r.status === "learning");
 
   const itemFor = (itemId: string) => lessonItems.find((i) => i.id === itemId);
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.header}>Your Progress</Text>
+        <Text style={styles.header}>Your Progress ({activeLanguage})</Text>
 
         <View style={styles.statsRow}>
           <View style={styles.statCard}>

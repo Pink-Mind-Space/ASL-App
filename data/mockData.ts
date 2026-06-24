@@ -3,6 +3,7 @@ import { Lesson, LessonItem, ReviewRecord, Unit } from "./types";
 export const units: Unit[] = [
   {
     id: "unit-1",
+    language: "ASL",
     order: 1,
     title: "Greetings",
     description: "Say hello and introduce yourself",
@@ -10,6 +11,7 @@ export const units: Unit[] = [
   },
   {
     id: "unit-2",
+    language: "ASL",
     order: 2,
     title: "Numbers",
     description: "Count from 1 to 10",
@@ -17,10 +19,43 @@ export const units: Unit[] = [
   },
   {
     id: "unit-3",
+    language: "ASL",
     order: 3,
     title: "Colors",
     description: "Name common colors",
     lessonIds: ["lesson-4"],
+  },
+  {
+    id: "unit-csl-1",
+    language: "CSL",
+    order: 1,
+    title: "CSL Pinyin Alphabet",
+    description: "Fingerspell pinyin letters in Chinese Sign Language",
+    lessonIds: ["lesson-csl-1", "lesson-csl-2"],
+  },
+  {
+    id: "unit-csl-2",
+    language: "CSL",
+    order: 2,
+    title: "CSL Vocabulary",
+    description: "Placeholder vocabulary words",
+    lessonIds: ["lesson-csl-3"],
+  },
+  {
+    id: "unit-ipsl-1",
+    language: "IPSL",
+    order: 1,
+    title: "IPSL Two-Handed Alphabet",
+    description: "Fingerspell letters using the two-handed, BSL-derived IPSL alphabet",
+    lessonIds: ["lesson-ipsl-1", "lesson-ipsl-2"],
+  },
+  {
+    id: "unit-ipsl-2",
+    language: "IPSL",
+    order: 2,
+    title: "IPSL Vocabulary (India)",
+    description: "Placeholder vocabulary words (Indian Sign Language variant)",
+    lessonIds: ["lesson-ipsl-3"],
   },
 ];
 
@@ -28,6 +63,7 @@ export const lessons: Lesson[] = [
   {
     id: "lesson-1",
     unitId: "unit-1",
+    language: "ASL",
     order: 1,
     title: "A, B, C + Hello, Please",
     itemIds: ["item-a", "item-b", "item-c", "item-hello", "item-please"],
@@ -35,6 +71,7 @@ export const lessons: Lesson[] = [
   {
     id: "lesson-2",
     unitId: "unit-1",
+    language: "ASL",
     order: 2,
     title: "D, E, F + Thank You, Sorry",
     itemIds: ["item-d", "item-e", "item-f", "item-thankyou", "item-sorry"],
@@ -42,6 +79,7 @@ export const lessons: Lesson[] = [
   {
     id: "lesson-3",
     unitId: "unit-2",
+    language: "ASL",
     order: 1,
     title: "G, H, I + One, Two",
     itemIds: ["item-g", "item-h", "item-i", "item-one", "item-two"],
@@ -49,9 +87,58 @@ export const lessons: Lesson[] = [
   {
     id: "lesson-4",
     unitId: "unit-3",
+    language: "ASL",
     order: 1,
     title: "J, K, L + Red, Blue",
     itemIds: ["item-j", "item-k", "item-l", "item-red", "item-blue"],
+  },
+  {
+    id: "lesson-csl-1",
+    unitId: "unit-csl-1",
+    language: "CSL",
+    order: 1,
+    title: "Pinyin A, B, C",
+    itemIds: ["item-csl-a", "item-csl-b", "item-csl-c"],
+  },
+  {
+    id: "lesson-csl-2",
+    unitId: "unit-csl-1",
+    language: "CSL",
+    order: 2,
+    title: "Pinyin D, E, F",
+    itemIds: ["item-csl-d", "item-csl-e", "item-csl-f"],
+  },
+  {
+    id: "lesson-csl-3",
+    unitId: "unit-csl-2",
+    language: "CSL",
+    order: 1,
+    title: "Hello, Thank You, Sorry",
+    itemIds: ["item-csl-hello", "item-csl-thankyou", "item-csl-sorry"],
+  },
+  {
+    id: "lesson-ipsl-1",
+    unitId: "unit-ipsl-1",
+    language: "IPSL",
+    order: 1,
+    title: "A, B, C",
+    itemIds: ["item-ipsl-a", "item-ipsl-b", "item-ipsl-c"],
+  },
+  {
+    id: "lesson-ipsl-2",
+    unitId: "unit-ipsl-1",
+    language: "IPSL",
+    order: 2,
+    title: "D, E, F",
+    itemIds: ["item-ipsl-d", "item-ipsl-e", "item-ipsl-f"],
+  },
+  {
+    id: "lesson-ipsl-3",
+    unitId: "unit-ipsl-2",
+    language: "IPSL",
+    order: 1,
+    title: "Hello, Thank You, Sorry",
+    itemIds: ["item-ipsl-hello", "item-ipsl-thankyou", "item-ipsl-sorry"],
   },
 ];
 
@@ -79,6 +166,28 @@ export const lessonItems: LessonItem[] = [
   { id: "item-l", lessonId: "lesson-4", type: "letter", gloss: "L", description: "The letter L" },
   { id: "item-red", lessonId: "lesson-4", type: "word", gloss: "Red", description: "The color red" },
   { id: "item-blue", lessonId: "lesson-4", type: "word", gloss: "Blue", description: "The color blue" },
+
+  // CSL pinyin fingerspelling — placeholder text only, no images pending confirmed source
+  { id: "item-csl-a", lessonId: "lesson-csl-1", type: "letter", gloss: "A", description: "Pinyin letter A (CSL)" },
+  { id: "item-csl-b", lessonId: "lesson-csl-1", type: "letter", gloss: "B", description: "Pinyin letter B (CSL)" },
+  { id: "item-csl-c", lessonId: "lesson-csl-1", type: "letter", gloss: "C", description: "Pinyin letter C (CSL)" },
+  { id: "item-csl-d", lessonId: "lesson-csl-2", type: "letter", gloss: "D", description: "Pinyin letter D (CSL)" },
+  { id: "item-csl-e", lessonId: "lesson-csl-2", type: "letter", gloss: "E", description: "Pinyin letter E (CSL)" },
+  { id: "item-csl-f", lessonId: "lesson-csl-2", type: "letter", gloss: "F", description: "Pinyin letter F (CSL)" },
+  { id: "item-csl-hello", lessonId: "lesson-csl-3", type: "word", gloss: "Hello", description: "A greeting (CSL) — placeholder" },
+  { id: "item-csl-thankyou", lessonId: "lesson-csl-3", type: "word", gloss: "Thank You", description: "Expressing gratitude (CSL) — placeholder" },
+  { id: "item-csl-sorry", lessonId: "lesson-csl-3", type: "word", gloss: "Sorry", description: "An apology (CSL) — placeholder" },
+
+  // IPSL two-handed, BSL-derived fingerspelling — placeholder text only, framing for both-hands imagery pending
+  { id: "item-ipsl-a", lessonId: "lesson-ipsl-1", type: "letter", gloss: "A", description: "Two-handed letter A (IPSL)" },
+  { id: "item-ipsl-b", lessonId: "lesson-ipsl-1", type: "letter", gloss: "B", description: "Two-handed letter B (IPSL)" },
+  { id: "item-ipsl-c", lessonId: "lesson-ipsl-1", type: "letter", gloss: "C", description: "Two-handed letter C (IPSL)" },
+  { id: "item-ipsl-d", lessonId: "lesson-ipsl-2", type: "letter", gloss: "D", description: "Two-handed letter D (IPSL)" },
+  { id: "item-ipsl-e", lessonId: "lesson-ipsl-2", type: "letter", gloss: "E", description: "Two-handed letter E (IPSL)" },
+  { id: "item-ipsl-f", lessonId: "lesson-ipsl-2", type: "letter", gloss: "F", description: "Two-handed letter F (IPSL)" },
+  { id: "item-ipsl-hello", lessonId: "lesson-ipsl-3", type: "word", gloss: "Hello", description: "A greeting (IPSL, India variant) — placeholder" },
+  { id: "item-ipsl-thankyou", lessonId: "lesson-ipsl-3", type: "word", gloss: "Thank You", description: "Expressing gratitude (IPSL, India variant) — placeholder" },
+  { id: "item-ipsl-sorry", lessonId: "lesson-ipsl-3", type: "word", gloss: "Sorry", description: "An apology (IPSL, India variant) — placeholder" },
 ];
 
 export const reviewRecords: ReviewRecord[] = lessonItems.map((item) => ({

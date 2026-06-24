@@ -1,3 +1,7 @@
+export type Language = "ASL" | "CSL" | "IPSL";
+
+export const LANGUAGES: Language[] = ["ASL", "CSL", "IPSL"];
+
 export type LessonItemType = "letter" | "word";
 
 export interface LessonItem {
@@ -12,6 +16,7 @@ export interface LessonItem {
 export interface Lesson {
   id: string;
   unitId: string;
+  language: Language;
   order: number;
   title: string;
   itemIds: string[];
@@ -19,6 +24,7 @@ export interface Lesson {
 
 export interface Unit {
   id: string;
+  language: Language;
   order: number;
   title: string;
   description: string;
