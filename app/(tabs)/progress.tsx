@@ -3,6 +3,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { lessonItems } from "../../data/mockData";
 import { getReviewRecordsByLanguage } from "../../data/queries";
 import { useLanguage } from "../../context/LanguageContext";
+import { color, font, radius, space } from "../../theme";
 
 export default function ProgressScreen() {
   const { activeLanguage } = useLanguage();
@@ -58,32 +59,27 @@ export default function ProgressScreen() {
   );
 }
 
+const row = { backgroundColor: color.card, borderRadius: radius.card };
+
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: "#fff" },
-  container: { padding: 20, paddingBottom: 40 },
-  header: { fontSize: 28, fontWeight: "700", marginBottom: 20 },
-  statsRow: { flexDirection: "row", gap: 12, marginBottom: 28 },
-  statCard: {
-    flex: 1,
-    backgroundColor: "#F7F8F7",
-    borderRadius: 14,
-    paddingVertical: 20,
-    alignItems: "center",
-  },
-  statNumber: { fontSize: 28, fontWeight: "700", color: "#2D6A4F" },
-  statLabel: { fontSize: 13, color: "#666", marginTop: 4 },
-  sectionTitle: { fontSize: 17, fontWeight: "600", marginTop: 12, marginBottom: 10 },
-  emptyText: { fontSize: 13, color: "#999", marginBottom: 12 },
+  safeArea: { flex: 1, backgroundColor: color.app },
+  container: { padding: space[5], paddingBottom: space[10] },
+  header: { ...font.display, marginBottom: space[5] },
+  statsRow: { flexDirection: "row", gap: space[3], marginBottom: space[7] },
+  statCard: { ...row, flex: 1, paddingVertical: space[5], alignItems: "center" },
+  statNumber: { ...font.display, color: color.olive },
+  statLabel: { ...font.caption, color: color.text, marginTop: space[1] },
+  sectionTitle: { ...font.headline, marginTop: space[3], marginBottom: space[3] },
+  emptyText: { ...font.caption, color: color.text, marginBottom: space[3] },
   itemRow: {
+    ...row,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    backgroundColor: "#F7F8F7",
-    borderRadius: 12,
-    marginBottom: 8,
+    paddingVertical: space[4],
+    paddingHorizontal: space[5],
+    marginBottom: space[2],
   },
-  itemGloss: { fontSize: 15, fontWeight: "500" },
-  itemMeta: { fontSize: 12, color: "#999" },
+  itemGloss: { ...font.body },
+  itemMeta: { ...font.caption, color: color.text },
 });

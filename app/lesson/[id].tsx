@@ -1,11 +1,24 @@
 import { useMemo, useState } from "react";
-import { View, Text, StyleSheet, Pressable, ScrollView } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import Feather from "@expo/vector-icons/Feather";
 import { router, useLocalSearchParams } from "expo-router";
-import { lessons, lessonItems } from "../../data/mockData";
+import Animated, { FadeInDown, FadeInRight, FadeOutLeft, ZoomIn } from "react-native-reanimated";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { PrimaryButton } from "../../components/Button";
+import { SignCard } from "../../components/SignCard";
+import { SwipeDeck } from "../../components/SwipeDeck";
+import { lessonItems, lessons } from "../../data/mockData";
 import { LessonItem } from "../../data/types";
+import { color, cycleColor, font, radius, space } from "../../theme";
 
 type Phase = "teach" | "check" | "review" | "done";
+
+const PHASE_TITLE: Record<Phase, string> = {
+  teach: "Swipe through the signs",
+  check: "What does this sign mean?",
+  review: "One more look",
+  done: "",
+};
 
 function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -24,285 +37,163 @@ function buildOptions(correct: LessonItem, pool: LessonItem[]): string[] {
 export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const lesson = lessons.find((l) => l.id === id);
-  const items = useMemo(
-    () => (lesson ? lesson.itemIds.map((iid) => lessonItems.find((i) => i.id === iid)!).filter(Boolean) : []),
-    [lesson]
-  );
+  const items = useMemo(() => lessonItems.filter((i) => i.lessonId === id), [id]);
 
   const [phase, setPhase] = useState<Phase>("teach");
-  const [stepIndex, setStepIndex] = useState(0);
+  const [checkIndex, setCheckIndex] = useState(0);
   const [missedIds, setMissedIds] = useState<string[]>([]);
-  const [selected, setSelected] = useState<string | null>(null);
+
+  const close = () => (router.canGoBack() ? router.back() : router.replace("/home"));
 
   if (!lesson) {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.centered}>
           <Text style={styles.title}>Lesson not found</Text>
-          <Pressable style={styles.primaryButton} onPress={() => router.back()}>
-            <Text style={styles.primaryButtonText}>Go Back</Text>
-          </Pressable>
+          <PrimaryButton label="Go back" onPress={close} />
         </View>
       </SafeAreaView>
     );
   }
 
-  const reviewItems = items.filter((i) => missedIds.includes(i.id));
+  const colorOf = (item: LessonItem) => cycleColor(items.indexOf(item));
+  const renderCard = (item: LessonItem) => <SignCard item={item} background={colorOf(item)} />;
+  const keyOf = (item: LessonItem) => item.id;
 
-  const advanceTeach = () => {
-    if (stepIndex + 1 < items.length) {
-      setStepIndex(stepIndex + 1);
+  const finishQuestion = (correct: boolean) => {
+    const missed = correct ? missedIds : [...missedIds, items[checkIndex].id];
+    setMissedIds(missed);
+    if (checkIndex + 1 < items.length) {
+      setCheckIndex(checkIndex + 1);
     } else {
-      setStepIndex(0);
-      setPhase("check");
-    }
-  };
-
-  const answerCheck = (gloss: string) => {
-    if (selected) return;
-    setSelected(gloss);
-    const current = items[stepIndex];
-    const correct = gloss === current.gloss;
-    if (!correct) {
-      setMissedIds((prev) => [...prev, current.id]);
-    }
-  };
-
-  const advanceCheck = () => {
-    setSelected(null);
-    if (stepIndex + 1 < items.length) {
-      setStepIndex(stepIndex + 1);
-    } else {
-      setStepIndex(0);
-      setPhase(missedIds.length > 0 ? "review" : "done");
-    }
-  };
-
-  const advanceReview = () => {
-    if (stepIndex + 1 < reviewItems.length) {
-      setStepIndex(stepIndex + 1);
-    } else {
-      setPhase("done");
+      setPhase(missed.length > 0 ? "review" : "done");
     }
   };
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.headerRow}>
-        <Pressable onPress={() => router.back()}>
-          <Text style={styles.closeButton}>Close</Text>
-        </Pressable>
-        <Text style={styles.headerTitle}>{lesson.title}</Text>
+      <View style={styles.page}>
+        <View style={styles.headerRow}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={close} style={styles.close}>
+            <Feather name="x" size={24} color={color.text} />
+          </Pressable>
+          <Text style={styles.headerTitle}>{lesson.title}</Text>
+        </View>
+
+        {phase !== "done" && (
+          <Animated.View key={phase} entering={FadeInDown.duration(350)} style={styles.phase}>
+            <Text style={styles.title}>{PHASE_TITLE[phase]}</Text>
+            {phase === "teach" && (
+              <SwipeDeck items={items} keyOf={keyOf} renderCard={renderCard} onFinish={() => setPhase("check")} />
+            )}
+            {phase === "check" && (
+              <Question
+                key={items[checkIndex].id}
+                item={items[checkIndex]}
+                pool={items}
+                background={colorOf(items[checkIndex])}
+                onDone={finishQuestion}
+              />
+            )}
+            {phase === "review" && (
+              <SwipeDeck
+                items={items.filter((i) => missedIds.includes(i.id))}
+                keyOf={keyOf}
+                renderCard={renderCard}
+                onFinish={() => setPhase("done")}
+              />
+            )}
+          </Animated.View>
+        )}
+
+        {phase === "done" && (
+          <View style={styles.phase}>
+            <Animated.View entering={ZoomIn.springify().mass(1).stiffness(150).damping(16)} style={styles.centered}>
+              <Text style={styles.doneNumber}>
+                {items.length - missedIds.length} / {items.length}
+              </Text>
+              <Text style={styles.doneText}>right on the first try</Text>
+            </Animated.View>
+            <PrimaryButton label="Back to Home" onPress={close} />
+          </View>
+        )}
       </View>
-
-      <ScrollView contentContainerStyle={styles.container}>
-        {phase === "teach" && (
-          <TeachStep item={items[stepIndex]} onNext={advanceTeach} stepIndex={stepIndex} total={items.length} />
-        )}
-
-        {phase === "check" && (
-          <CheckStep
-            item={items[stepIndex]}
-            options={buildOptions(items[stepIndex], items)}
-            selected={selected}
-            onSelect={answerCheck}
-            onNext={advanceCheck}
-            stepIndex={stepIndex}
-            total={items.length}
-          />
-        )}
-
-        {phase === "review" && (
-          <ReviewStep item={reviewItems[stepIndex]} onNext={advanceReview} stepIndex={stepIndex} total={reviewItems.length} />
-        )}
-
-        {phase === "done" && <DoneStep missedCount={missedIds.length} totalCount={items.length} />}
-      </ScrollView>
     </SafeAreaView>
   );
 }
 
-function TeachStep({
-  item,
-  onNext,
-  stepIndex,
-  total,
-}: {
+interface QuestionProps {
   item: LessonItem;
-  onNext: () => void;
-  stepIndex: number;
-  total: number;
-}) {
-  return (
-    <View style={styles.stepBlock}>
-      <Text style={styles.stepLabel}>
-        Teach {stepIndex + 1} / {total}
-      </Text>
-      <View style={styles.signCard}>
-        <Text style={styles.signGloss}>{item.gloss}</Text>
-        <Text style={styles.signDescription}>{item.description}</Text>
-        <View style={styles.signTypeBadge}>
-          <Text style={styles.signTypeBadgeText}>{item.type === "letter" ? "Letter" : "Word"}</Text>
-        </View>
-      </View>
-      <Pressable style={styles.primaryButton} onPress={onNext}>
-        <Text style={styles.primaryButtonText}>Next</Text>
-      </Pressable>
-    </View>
-  );
+  pool: LessonItem[];
+  background: string;
+  onDone: (correct: boolean) => void;
 }
 
-function CheckStep({
-  item,
-  options,
-  selected,
-  onSelect,
-  onNext,
-  stepIndex,
-  total,
-}: {
-  item: LessonItem;
-  options: string[];
-  selected: string | null;
-  onSelect: (gloss: string) => void;
-  onNext: () => void;
-  stepIndex: number;
-  total: number;
-}) {
-  return (
-    <View style={styles.stepBlock}>
-      <Text style={styles.stepLabel}>
-        Check {stepIndex + 1} / {total}
-      </Text>
-      <View style={styles.signCard}>
-        <Text style={styles.checkPrompt}>What does this sign mean?</Text>
-        <Text style={styles.signGloss}>{item.type === "letter" ? `Letter "${item.gloss}"` : "?"}</Text>
-      </View>
+function Question({ item, pool, background, onDone }: QuestionProps) {
+  const [options] = useState(() => buildOptions(item, pool));
+  const [selected, setSelected] = useState<string | null>(null);
 
+  return (
+    <Animated.View entering={FadeInRight.springify().mass(1).stiffness(150).damping(16)} exiting={FadeOutLeft.duration(150)} style={styles.phase}>
+      <View style={styles.questionCard}>
+        <SignCard item={item} background={background} hideMeaning />
+      </View>
       {options.map((option) => {
-        const isSelected = selected === option;
-        const isCorrectAnswer = option === item.gloss;
-        const showState = selected !== null;
+        const isCorrect = selected !== null && option === item.gloss;
+        const isWrong = option === selected && option !== item.gloss;
         return (
           <Pressable
             key={option}
-            style={[
-              styles.optionRow,
-              showState && isCorrectAnswer && styles.optionCorrect,
-              showState && isSelected && !isCorrectAnswer && styles.optionIncorrect,
-            ]}
-            onPress={() => onSelect(option)}
+            accessibilityRole="button"
+            accessibilityLabel={isCorrect ? `${option}, correct answer` : isWrong ? `${option}, incorrect` : option}
+            disabled={selected !== null}
+            onPress={() => setSelected(option)}
+            style={[styles.option, isCorrect && styles.optionCorrect, isWrong && styles.optionWrong]}
           >
-            <Text style={styles.optionText}>{option}</Text>
+            <Text style={[styles.optionText, (isCorrect || isWrong) && styles.optionTextAnswered]}>{option}</Text>
+            {(isCorrect || isWrong) && <Feather name={isCorrect ? "check" : "x"} size={20} color={color.onCategory} />}
           </Pressable>
         );
       })}
-
-      {selected !== null && (
-        <Pressable style={styles.primaryButton} onPress={onNext}>
-          <Text style={styles.primaryButtonText}>Next</Text>
-        </Pressable>
-      )}
-    </View>
-  );
-}
-
-function ReviewStep({
-  item,
-  onNext,
-  stepIndex,
-  total,
-}: {
-  item: LessonItem;
-  onNext: () => void;
-  stepIndex: number;
-  total: number;
-}) {
-  return (
-    <View style={styles.stepBlock}>
-      <Text style={styles.stepLabel}>
-        Review {stepIndex + 1} / {total}
-      </Text>
-      <View style={styles.signCard}>
-        <Text style={styles.signGloss}>{item.gloss}</Text>
-        <Text style={styles.signDescription}>{item.description}</Text>
+      <View style={styles.next}>
+        {selected !== null && (
+          <Animated.View entering={FadeInDown.duration(250)}>
+            <PrimaryButton label="Next" onPress={() => onDone(selected === item.gloss)} />
+          </Animated.View>
+        )}
       </View>
-      <Pressable style={styles.primaryButton} onPress={onNext}>
-        <Text style={styles.primaryButtonText}>Next</Text>
-      </Pressable>
-    </View>
-  );
-}
-
-function DoneStep({ missedCount, totalCount }: { missedCount: number; totalCount: number }) {
-  return (
-    <View style={styles.stepBlock}>
-      <Text style={styles.doneTitle}>Lesson Complete</Text>
-      <Text style={styles.doneSubtitle}>
-        {totalCount - missedCount} / {totalCount} correct on the first try
-      </Text>
-      <Pressable style={styles.primaryButton} onPress={() => router.replace("/(tabs)")}>
-        <Text style={styles.primaryButtonText}>Back to Home</Text>
-      </Pressable>
-    </View>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: "#fff" },
-  headerRow: {
+  safeArea: { flex: 1, backgroundColor: color.app, overflow: "hidden" },
+  page: { flex: 1, padding: space[5], paddingTop: space[2], width: "100%", maxWidth: 480, alignSelf: "center" },
+  headerRow: { flexDirection: "row", alignItems: "center", marginLeft: -space[2] },
+  close: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+  headerTitle: { ...font.body, flex: 1 },
+  phase: { flex: 1 },
+  title: { ...font.headline, textAlign: "center", marginVertical: space[4] },
+  centered: { flex: 1, justifyContent: "center", alignItems: "center" },
+  questionCard: { flex: 1, marginBottom: space[4] },
+  option: {
+    minHeight: 56,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 20,
-    paddingTop: 8,
-    paddingBottom: 12,
-    gap: 16,
-  },
-  closeButton: { fontSize: 15, color: "#2D6A4F", fontWeight: "600" },
-  headerTitle: { fontSize: 15, fontWeight: "600", color: "#333" },
-  container: { padding: 20, paddingBottom: 40, flexGrow: 1 },
-  centered: { flex: 1, justifyContent: "center", alignItems: "center" },
-  stepBlock: { flex: 1 },
-  stepLabel: { fontSize: 13, color: "#999", marginBottom: 16, textAlign: "center" },
-  signCard: {
-    backgroundColor: "#F7F8F7",
-    borderRadius: 16,
-    padding: 28,
-    alignItems: "center",
-    marginBottom: 24,
-  },
-  signGloss: { fontSize: 32, fontWeight: "700", marginBottom: 8, textAlign: "center" },
-  signDescription: { fontSize: 14, color: "#666", textAlign: "center" },
-  signTypeBadge: {
-    marginTop: 14,
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-    borderRadius: 8,
-    backgroundColor: "#E6F4EC",
-  },
-  signTypeBadgeText: { fontSize: 12, color: "#2D6A4F", fontWeight: "600" },
-  checkPrompt: { fontSize: 15, color: "#666", marginBottom: 12, textAlign: "center" },
-  optionRow: {
-    paddingVertical: 16,
-    paddingHorizontal: 18,
-    borderRadius: 12,
-    backgroundColor: "#F7F8F7",
-    marginBottom: 10,
+    justifyContent: "space-between",
+    paddingHorizontal: space[5],
+    borderRadius: radius.pill,
     borderWidth: 2,
     borderColor: "transparent",
+    backgroundColor: color.card,
+    marginBottom: space[2],
   },
-  optionText: { fontSize: 16, fontWeight: "500" },
-  optionCorrect: { borderColor: "#2D6A4F", backgroundColor: "#E6F4EC" },
-  optionIncorrect: { borderColor: "#C0392B", backgroundColor: "#FBEAE8" },
-  primaryButton: {
-    backgroundColor: "#2D6A4F",
-    paddingVertical: 16,
-    borderRadius: 12,
-    alignItems: "center",
-    marginTop: "auto",
-  },
-  primaryButtonText: { color: "#fff", fontSize: 16, fontWeight: "600" },
-  title: { fontSize: 20, fontWeight: "600", marginBottom: 16 },
-  doneTitle: { fontSize: 24, fontWeight: "700", textAlign: "center", marginBottom: 8, marginTop: 60 },
-  doneSubtitle: { fontSize: 15, color: "#666", textAlign: "center", marginBottom: 40 },
+  optionCorrect: { backgroundColor: color.olive, borderColor: color.text },
+  optionWrong: { backgroundColor: color.orange, borderColor: color.text },
+  optionText: { ...font.body },
+  optionTextAnswered: { color: color.onCategory },
+  // Reserves the button's space so the options do not move when it appears.
+  next: { height: 56, marginTop: space[2] },
+  doneNumber: { ...font.display, fontSize: 64, color: color.olive },
+  doneText: { ...font.headline },
 });

@@ -161,3 +161,11 @@ ReviewRecord           // drives long-term spaced repetition
   - `app/lesson/[id].tsx` — dynamic lesson route (placeholder content)
   - `npx expo-doctor` passes 21/21 checks; `tsc --noEmit` clean.
   - Next: Step 2 — local data layer (`expo-sqlite`) with placeholder lessons, per Section 9's data model.
+- **2026-12-23:** App flow and animations built with `react-native-reanimated` and `react-native-gesture-handler`, styled from `design-system/tokens/tokens.json` through `theme.ts`:
+  - `app/index.tsx`: launch loader, then the waving character and the Begin button.
+  - `app/onboarding.tsx`: three how-it-works slides.
+  - `app/sign-up.tsx`: sign up / sign in with email, Google and Apple. Visual only: no account is created and nothing is stored, in line with Section 6.
+  - `app/(tabs)/home.tsx`: dashboard (moved from `index.tsx`, because the launch screen now owns `/`).
+  - `app/lesson/[id].tsx`: sign cards are a swipeable deck.
+  - App name is "3 Hands".
+  - All illustrations, including sign images, will come from Flow. This replaces the Wikimedia plan in Section 5. Slots are in `data/images.ts`, prompts in `design-system/flow-prompts.md`. AI-generated hands can be wrong, so each sign image needs a check by someone who knows the sign.

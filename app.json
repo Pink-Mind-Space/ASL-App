@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "ASL App",
+    "name": "3 Hands",
     "slug": "asl-app",
     "version": "1.0.0",
     "scheme": "aslapp",
@@ -26,7 +26,14 @@
       "expo-router",
       "expo-sqlite",
       "expo-video",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#DCCFBD"
+        }
+      ],
+      "expo-font"
     ]
   }
 }

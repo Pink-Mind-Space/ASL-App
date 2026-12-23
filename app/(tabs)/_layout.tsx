@@ -1,11 +1,22 @@
+import Feather from "@expo/vector-icons/Feather";
 import { Tabs } from "expo-router";
+import { color } from "../../theme";
 
 export default function TabsLayout() {
   return (
-    <Tabs screenOptions={{ headerShown: false }}>
-      <Tabs.Screen name="index" options={{ title: "Home" }} />
-      <Tabs.Screen name="progress" options={{ title: "Progress" }} />
-      <Tabs.Screen name="settings" options={{ title: "Settings" }} />
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        sceneStyle: { backgroundColor: color.app },
+        tabBarActiveTintColor: color.text,
+        tabBarInactiveTintColor: color.muted,
+        tabBarLabelStyle: { fontFamily: "Inter_600SemiBold", fontSize: 11, lineHeight: 15 },
+        tabBarStyle: { backgroundColor: color.card, borderTopWidth: 0 },
+      }}
+    >
+      <Tabs.Screen name="home" options={{ title: "Home", tabBarIcon: (p) => <Feather name="home" size={p.size} color={p.color} /> }} />
+      <Tabs.Screen name="progress" options={{ title: "Progress", tabBarIcon: (p) => <Feather name="bar-chart-2" size={p.size} color={p.color} /> }} />
+      <Tabs.Screen name="settings" options={{ title: "Settings", tabBarIcon: (p) => <Feather name="settings" size={p.size} color={p.color} /> }} />
     </Tabs>
   );
 }
