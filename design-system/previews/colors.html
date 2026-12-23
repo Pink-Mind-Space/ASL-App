@@ -1,0 +1,114 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; margin: 0; padding: 32px; background: #DCCFBD; color: #1A1A1A; }
+  h1 { font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 700; margin: 0 0 24px; }
+  .group { margin-bottom: 32px; }
+  .group h2 { font-size: 13px; font-weight: 600; color: #8A8276; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; }
+  .swatch { width: 160px; }
+  .chip { width: 160px; height: 88px; border-radius: 24px; border: 1px solid rgba(0,0,0,0.06); }
+  .name { font-size: 13px; font-weight: 600; margin-top: 8px; }
+  .hex { font-size: 12px; color: #8A8276; font-family: monospace; }
+  .usage { font-size: 12px; color: #8A8276; margin-top: 2px; }
+</style>
+</head>
+<body>
+  <h1>Colors</h1>
+
+  <div class="group">
+    <h2>Surface</h2>
+    <div class="row">
+      <div class="swatch">
+        <div class="chip" style="background:#DCCFBD;"></div>
+        <div class="name">surface.app</div>
+        <div class="hex">#DCCFBD</div>
+        <div class="usage">Outer / page background</div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#F0E6D8;"></div>
+        <div class="name">surface.card</div>
+        <div class="hex">#F0E6D8</div>
+        <div class="usage">Screen-content card background</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Category (cycles olive &rarr; pink &rarr; orange &rarr; blue)</h2>
+    <div class="row">
+      <div class="swatch">
+        <div class="chip" style="background:#8C8C49;"></div>
+        <div class="name">category.olive</div>
+        <div class="hex">#8C8C49</div>
+        <div class="usage">Vocab card color 1</div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#F2829F;"></div>
+        <div class="name">category.pink</div>
+        <div class="hex">#F2829F</div>
+        <div class="usage">Vocab card color 2</div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#E8632E;"></div>
+        <div class="name">category.orange</div>
+        <div class="hex">#E8632E</div>
+        <div class="usage">Vocab card color 3 / streak accent</div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#6B93B8;"></div>
+        <div class="name">category.blue</div>
+        <div class="hex">#6B93B8</div>
+        <div class="usage">Vocab card color 4</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Text</h2>
+    <div class="row">
+      <div class="swatch">
+        <div class="chip" style="background:#1A1A1A;"></div>
+        <div class="name">text.primary</div>
+        <div class="hex">#1A1A1A</div>
+        <div class="usage">Headlines, button text, body copy</div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#FFFFFF; border:1px solid #ccc;"></div>
+        <div class="name">text.onCategory</div>
+        <div class="hex">#FFFFFF</div>
+        <div class="usage">Text/icons on category-colored cards</div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#8A8276;"></div>
+        <div class="name">text.muted</div>
+        <div class="hex">#8A8276</div>
+        <div class="usage">Secondary links, calendar weekday labels</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Action</h2>
+    <div class="row">
+      <div class="swatch">
+        <div class="chip" style="background:#1A1A1A;"></div>
+        <div class="name">action.primary</div>
+        <div class="hex">#1A1A1A</div>
+        <div class="usage">Primary CTA button background</div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#FFFFFF; border:1px solid #ccc;"></div>
+        <div class="name">action.onPrimary</div>
+        <div class="hex">#FFFFFF</div>
+        <div class="usage">Primary CTA button text</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
